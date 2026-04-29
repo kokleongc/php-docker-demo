@@ -1,0 +1,7 @@
+FROM php:7.4-cli
+
+COPY --from=composer /usr/bin/composer /usr/bin/composer
+COPY --from=mlocati/php-extension-installer:latest /usr/bin/install-php-extensions /usr/local/bin/install-php-extensions
+
+RUN mv "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini" \
+	&& install-php-extensions curl fileinfo gd mbstring openssl zip
